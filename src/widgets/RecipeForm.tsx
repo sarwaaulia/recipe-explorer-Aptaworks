@@ -250,7 +250,7 @@ export function RecipeForm({
 				>
 					Cancel
 				</Button>
-				<Button type="submit" isLoading={isSubmitting}>
+				<Button type="submit" isLoading={isSubmitting} variant="ghost" className="text-black">
 					{submitLabel}
 				</Button>
 			</div>

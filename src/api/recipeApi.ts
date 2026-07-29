@@ -11,6 +11,8 @@ export interface FetchRecipesParams {
 	order?: "asc" | "desc";
 }
 
+export const MEAL_TYPES = ["Breakfast", "Lunch", "Dinner", "Snack", "Dessert"];
+
 export async function fetchRecipes(
 	params: FetchRecipesParams,
 	signal?: AbortSignal,
@@ -47,10 +49,4 @@ export async function fetchRecipeById(
 
 export async function fetchRecipeTags(signal?: AbortSignal): Promise<string[]> {
 	return apiGet<string[]>("/recipes/tags", signal);
-}
-
-export async function fetchRecipeMealTypes(
-	signal?: AbortSignal,
-): Promise<string[]> {
-	return apiGet<string[]>("/recipes/meal-type", signal);
 }

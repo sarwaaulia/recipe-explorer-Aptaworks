@@ -40,42 +40,63 @@ not by which page it happens to appear on — so any layer can be scanned on
 its own:
 
 ```
-src/
-  api/        Talks to DummyJSON. No React, no state — just fetch + types.
-    client.ts     Low-level fetch wrapper with consistent error handling.
-    recipeApi.ts    Recipe-specific endpoints (list, search, tag, meal-type, by id).
-
-  state/      Zustand stores. This is the single source of truth for
-              anything that must survive a refresh.
-    useFavouriteRecipeStore.ts       Favorited recipe ids (persisted).
-    useCustomRecipeStore.ts   User-created recipes + CRUD actions (persisted).
-    useToastStore.ts           Transient action feedback (not persisted).
-
-  components/ Small, reusable, presentational UI — a Button knows nothing
-              about recipes. Used across every widget/scene.
-    Button, Input, TextArea, Select, Badge, RatingStar, ImageFallback,
-    Skeleton, EmptyState, ErrorState, DialogConfirmation, Pagination, Toaster,
-    FavouriteButton.
-
-  widgets/    Medium/large UI blocks that know about recipes and compose
-              components + state, but aren't a full page.
-    RecipeCard, RecipeGrid, SearchBar, RecipeFilters, RecipeForm, RecipeDetail.
-
-  scenes/     Full pages, wired to routes. Thin — they fetch/read data and
-              lay out widgets, with little logic of their own.
-    RecipeList    "/"                    Browse, search, filter, sort, paginate.
-    RecipeDetail  "/recipes/:id"          Full recipe view (API or custom).
-    Favorite    "/favorite"            Favorited recipes.
-    MyRecipe     "/my-recipes"           User's own recipes.
-    CreateRecipe  "/my-recipes/new"       Create form.
-    EditRecipe   "/my-recipes/:id/edit"  Edit form.
-
-  hooks/      Cross-cutting logic that isn't tied to one widget:
-              debouncing, URL query-param sync, the recipes data fetch,
-              filter option loading.
-
-  types/      Shared TypeScript types (`Recipe`, `RecipeQuery`, etc).
-  lib/        Small stateless helpers (formatting, sorting, classnames).
+recipe-explorer-Aptaworks/
+├── src/
+│   ├── api/                         Talks to DummyJSON.
+│   │   ├── client.ts                Low-level fetch wrapper, err handler
+│   │   └── recipeApi.ts/            Recipe endpoints
+│   ├── state/                              Zustand stores
+│   │   ├── useFavouriteRecipeStore.ts/     (persisted).
+│   │   ├── useCustomRecipeStore.ts         CRUD (persisted)
+│   │   └── useToastStore.ts                (not persisted).
+│   ├── components/                    Small, reusable, presentational UI
+│   │   ├── Button.tsx
+│   │   ├── Input.tsx
+│   │   ├── TextArea.tsx
+│   │   ├── Select.tsx
+│   │   ├── Badge.tsx
+│   │   ├── RatingStar.tsx
+│   │   ├── ImageFallback.tsx
+│   │   ├── Skeleton.tsx
+│   │   ├── EmptyState.tsx
+│   │   ├── ErrorState.tsx
+│   │   ├── DialogConfirmation.tsx
+│   │   ├── Pagination.tsx
+│   │   ├── Toaster.tsx
+│   │   └── FavouriteButton.tsx.
+│   ├── widgets/                             Medium/large UI
+│   │   ├── RecipeCard.tsx
+│   │   ├── RecipeGrid.tsx
+│   │   ├── SearchBar.tsx
+│   │   ├── RecipeFilters.tsx
+│   │   ├── RecipeForm.tsx
+│   │   └── RecipeDetail.tsx
+│   ├── scenes/                              Full pages
+│   │   ├── RecipeList.tsx                    "/"
+│   │   ├── RecipeDetail.tsx                  "/recipes/:id"
+│   │   ├── Favorite.tsx                      "/favorite"
+│   │   ├── MyRecipe.tsx                      "/my-recipes"
+│   │   ├── CreateRecipe.tsx                  "/my-recipes/new"
+│   │   └── EditRecipe.tsx                    "/my-recipes/:id/edit"
+│   ├── hooks/                    debounce, URL query-param sync, the recipes data fetch, filter option loading.
+│   │   ├── useDebounceValue.ts
+│   │   ├── useFilterOptions.ts
+│   │   ├── useQueryParams.ts
+│   │   └── useRecipesQuery.ts
+│   ├── types/                               Shared TypeScript types
+│   │   └── recipe.ts
+│   ├── lib/                                 Small stateless helpers
+│   │   └── utils.ts
+│   ├── App.css
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── .gitignore
+├── package-lock.json
+├── package.json
+├── tsconfig.json
+├── tsconfig.node.json
+└── vite.config.ts
 ```
 
 ## State management approach

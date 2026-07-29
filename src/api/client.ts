@@ -15,16 +15,16 @@ export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> 
     response = await fetch(`${BASE_URL}${path}`, { signal })
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') throw err
-    throw new ApiError('Gagal terhubung ke API. Coba lagi.')
+    throw new ApiError('Failed connect to API. Try again later.')
   }
 
   if (!response.ok) {
-    throw new ApiError(`Terjadi kesalahan.`, response.status)
+    throw new ApiError(`Something went wrong.`, response.status)
   }
 
   try {
     return (await response.json()) as T
   } catch {
-    throw new ApiError('Gagal membaca hasil layanan resep')
+    throw new ApiError('Failed to read recipe services')
   }
 }
